@@ -62,3 +62,29 @@
     .catch(function(){btn.disabled=false;btn.textContent=m('btn');msg.textContent=m('err');msg.hidden=false});
   });
 })();
+
+/* Special tours: reveal-on-scroll, counters, parallax */
+(function(){
+  if(!document.querySelector('.itn-x'))return;
+  var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(R||!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('itn-js');
+  var sel='.itn-sec h2,.itn-sec .xc,.dishes.itn-dish .dish,.itn-why>p,.itn-ov .itn-body,.itn-glance,.itn-hl>div,.itn-why li,.itn-inc>div,.itn-pc,.itn-dc,.itn-route li,.itn-pack>div,.itn-tips li,.itn-note,.itn-know>*,.itn-bwrap>.wrap>*,.itn-alt .wrap>*';
+  var els=[].slice.call(document.querySelectorAll(sel));
+  var groups=new Map();
+  els.forEach(function(e){var p=e.parentNode,i=groups.get(p)||0;groups.set(p,i+1);e.style.setProperty('--d',Math.min(i,8)*0.08+'s');e.classList.add('itn-rv')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('itn-in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e){io.observe(e)});
+  [].slice.call(document.querySelectorAll('.itn-sec,.itn-tband')).forEach(function(s){
+    [].slice.call(s.querySelectorAll('.itn-trust li')).forEach(function(l,i){l.style.setProperty('--d',i*0.1+'s')});
+    io.observe(s)});
+  /* count-up on prices */
+  [].slice.call(document.querySelectorAll('.itn-pc .pr')).forEach(function(p){
+    var n=p.firstChild;if(!n||n.nodeType!==3)return;var m=n.nodeValue.match(/(\D*)(\d+)(.*)/);if(!m)return;
+    var to=+m[2],io2=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io2.disconnect();var t0=performance.now();
+      (function f(t){var k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);n.nodeValue=m[1]+Math.round(to*e)+m[3];if(k<1)requestAnimationFrame(f)})(t0)});
+    io2.observe(p)});
+  /* hero parallax */
+  var hi=document.querySelector('.itn-hero>img');
+  if(hi){var tk=0;addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var y=scrollY;if(y<900){hi.style.translate='0 '+(y*0.3)+'px'}})},{passive:true})}
+})();
