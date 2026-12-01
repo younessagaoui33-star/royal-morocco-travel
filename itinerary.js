@@ -41,7 +41,7 @@
   function lvl(){var a=f.querySelector('.itn-chips [aria-pressed=true]');return a?a.getAttribute('data-v'):''}
   function cnt(id){return f.querySelector('#'+id).textContent}
   function upd(){
-    var t='Hello Royal Morocco Travel! I would like to book: '+tour+'.\nName: '+v('Name')+'\nEmail: '+v('email')+(v('Country')?'\nCountry: '+v('Country'):'')+(v('Start date')?'\nStart date: '+v('Start date'):'')+'\nAdults: '+cnt('itn-ad')+' · Children: '+cnt('itn-ch')+'\nAccommodation: '+lvl()+(v('Requests')?'\nRequests: '+v('Requests'):'');
+    var t='Hello Royal Morocco Travel! I would like to book: '+tour+'.\nName: '+v('Name')+'\nEmail: '+v('email')+(v('Country')?'\nCountry: '+v('Country'):'')+(v('Start date')?'\nStart date: '+v('Start date'):'')+(v('Days')?'\nDays: '+v('Days'):'')+'\nAdults: '+cnt('itn-ad')+' · Children: '+cnt('itn-ch')+'\nAccommodation: '+lvl()+(v('Requests')?'\nRequests: '+v('Requests'):'');
     document.getElementById('itn-wa').href='https://wa.me/212714987226?text='+encodeURIComponent(t);
   }
   [].slice.call(f.querySelectorAll('input,textarea')).forEach(function(i){i.addEventListener('input',upd)});upd();
