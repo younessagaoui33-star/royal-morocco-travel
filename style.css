@@ -592,3 +592,6 @@ html.srch-open,html.srch-open body{overflow:hidden}
 .logo:hover img{transform:scale(1.06) rotate(-2deg)}
 .cta{position:relative;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.rv,.rvh{opacity:1!important;translate:none!important;transform:none!important}.hero video,.hero .poster{transform:none!important}.intro-star svg,.dsep svg{animation:none}[data-view]:not([hidden]){animation:none}}
+
+.bl-img{display:block;margin:-30px -28px 22px;aspect-ratio:16/10;overflow:hidden;background:#e9e1d2;border-bottom:1px solid var(--rule)}.bl-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}.bl-card:hover .bl-img img{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){.bl-img img{transition:none}}
