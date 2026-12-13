@@ -440,7 +440,7 @@ a.arow:hover{background:rgba(201,153,63,.1);padding-inline:12px}
 .intro p{margin:0 auto 18px;max-width:68ch;font-size:1.06rem;line-height:1.85;color:var(--ink-2)}
 .intro p a{color:var(--gold-dk);font-weight:500;border-bottom:1px solid rgba(143,106,34,.4);transition:color .2s,border-color .2s}
 .intro p a:hover{color:var(--ink);border-color:var(--ink)}
-.city-pills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:44px}
+.city-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
 .city-pill{display:flex;flex-direction:column;gap:6px;padding:24px 14px;background:#fbf8f1;border:1px solid var(--rule);color:var(--ink);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,box-shadow .3s,border-color .3s,background .3s;transform-style:preserve-3d}
 .city-pill b{font-family:var(--head);font-weight:400;font-size:1.5rem;text-transform:uppercase;line-height:1;transform:translateZ(24px)}
 .city-pill span{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dk);font-weight:600;transform:translateZ(14px)}
@@ -597,3 +597,5 @@ html.srch-open,html.srch-open body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.bl-img img{transition:none}}
 
 .pk16{background-image:url(images/img-f0a27fd100.jpg)}.pk17{background-image:url(images/img-7ae26d1d0f.jpg)}.pk18{background-image:url(images/img-4a67a30e36.jpg)}.pk19{background-image:url(images/img-b05a802bef.jpg)}
+
+.pk20{background-image:url(images/img-f537ef8c04.jpg)}.pk21{background-image:url(images/img-c1d1edbce3.jpg)}
